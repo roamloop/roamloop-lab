@@ -1,0 +1,187 @@
+{
+  "eval": {
+    "feedback": {
+      "calls": 66,
+      "certified": 24,
+      "correct": 24,
+      "elapsed": 78,
+      "fee": 114
+    },
+    "fixed": {
+      "calls": 66,
+      "certified": 8,
+      "correct": 16,
+      "coverage_histogram": {
+        "0": 36,
+        "2": 306,
+        "4": 681,
+        "6": 522,
+        "8": 150
+      },
+      "elapsed": 86,
+      "fee": 106,
+      "plan": [
+        "L0",
+        "L1",
+        "S0",
+        "-"
+      ],
+      "scripts": 1695
+    },
+    "no_reads": {
+      "calls": 0,
+      "certified": 0,
+      "correct": 12,
+      "elapsed": 96,
+      "fee": 0
+    },
+    "pointer": {
+      "calls": 66,
+      "certified": 18,
+      "correct": 21,
+      "coverage_histogram": {
+        "0": 42,
+        "10": 9,
+        "12": 24,
+        "14": 12,
+        "18": 3,
+        "2": 336,
+        "4": 687,
+        "6": 569,
+        "8": 201
+      },
+      "elapsed": 84,
+      "fee": 126,
+      "plan": [
+        "I",
+        "L*",
+        "S*",
+        "-"
+      ],
+      "scripts": 1883
+    },
+    "worlds": 24
+  },
+  "healthy": {
+    "feedback": {
+      "calls": 12,
+      "certified": 6,
+      "correct": 6,
+      "elapsed": 12,
+      "fee": 18
+    },
+    "fixed": {
+      "calls": 12,
+      "certified": 6,
+      "correct": 6,
+      "coverage_histogram": {
+        "0": 36,
+        "2": 639,
+        "4": 900,
+        "6": 120
+      },
+      "elapsed": 12,
+      "fee": 12,
+      "plan": [
+        "L0",
+        "L1",
+        "L2",
+        "-"
+      ],
+      "scripts": 1695
+    },
+    "no_reads": {
+      "calls": 0,
+      "certified": 0,
+      "correct": 3,
+      "elapsed": 24,
+      "fee": 0
+    },
+    "pointer": {
+      "calls": 12,
+      "certified": 6,
+      "correct": 6,
+      "coverage_histogram": {
+        "0": 42,
+        "2": 675,
+        "4": 900,
+        "6": 266
+      },
+      "elapsed": 12,
+      "fee": 12,
+      "plan": [
+        "L0",
+        "L1",
+        "L2",
+        "-"
+      ],
+      "scripts": 1883
+    },
+    "worlds": 6
+  },
+  "train": {
+    "feedback": {
+      "calls": 48,
+      "certified": 18,
+      "correct": 18,
+      "elapsed": 60,
+      "fee": 78
+    },
+    "fixed": {
+      "calls": 46,
+      "certified": 12,
+      "correct": 15,
+      "coverage_histogram": {
+        "0": 36,
+        "10": 162,
+        "12": 24,
+        "2": 201,
+        "4": 384,
+        "6": 546,
+        "8": 342
+      },
+      "elapsed": 64,
+      "fee": 110,
+      "plan": [
+        "S0",
+        "-",
+        "S1",
+        "L2"
+      ],
+      "scripts": 1695
+    },
+    "no_reads": {
+      "calls": 0,
+      "certified": 0,
+      "correct": 9,
+      "elapsed": 72,
+      "fee": 0
+    },
+    "pointer": {
+      "calls": 48,
+      "certified": 18,
+      "correct": 18,
+      "coverage_histogram": {
+        "0": 42,
+        "10": 171,
+        "12": 81,
+        "14": 36,
+        "18": 5,
+        "2": 219,
+        "4": 402,
+        "6": 576,
+        "8": 351
+      },
+      "elapsed": 60,
+      "fee": 90,
+      "plan": [
+        "I",
+        "L*",
+        "S*",
+        "-"
+      ],
+      "scripts": 1883
+    },
+    "worlds": 18
+  }
+}

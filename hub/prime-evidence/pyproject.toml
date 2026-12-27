@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roamloop-evidence"
+version = "0.1.1"
+description = "Synthetic multi-parcel audit under a limited evidence budget"
+requires-python = ">=3.11,<3.15"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "NOTICE.simulator"]
+dependencies = ["openenv==1.2.0", "pydantic>=2.12,<3", "verifiers==0.5.2"]
+keywords = ["reasoning", "evidence", "synthetic", "reinforcement-learning", "verifiers"]
+
+[tool.setuptools.packages.find]
+include = ["roamloop_evidence", "roamloop_evidence.*"]
+namespaces = false

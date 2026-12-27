@@ -1,0 +1,137 @@
+{
+  "experimental": {
+    "controls": {
+      "always_wait": 0,
+      "error_codes": {
+        "after_terminal": "EXECUTION_ERROR",
+        "incomplete_read": "EXECUTION_ERROR",
+        "mid_episode_reset": "EXECUTION_ERROR",
+        "wrong_exercise": "VALIDATION_ERROR"
+      },
+      "invalid_state_unchanged": true,
+      "unread_guess": 0
+    },
+    "http": {
+      "health": 200,
+      "invalid_step": 404,
+      "metadata": 200,
+      "metadata_version": "0.1.1",
+      "reset": 404,
+      "schema": 200,
+      "state": 404,
+      "status": "standalone_controls_disabled",
+      "valid_step": 404
+    },
+    "results": {
+      "evidence": {
+        "eval": {
+          "decisions": 201,
+          "episodes": 24,
+          "mean_reward": 0.63125,
+          "trace_sha256": "dbd005c17a03c1c5e48ad1cc69af558d945e285252cc934b577cd5d1f88c6650"
+        },
+        "train": {
+          "decisions": 201,
+          "episodes": 24,
+          "mean_reward": 0.63125,
+          "trace_sha256": "9e2091d6d7dce66ece2f94e687ffe6b9fd51450fc0636a4a2a955e8a2b14082d"
+        }
+      },
+      "timing": {
+        "eval": {
+          "decisions": 249,
+          "episodes": 24,
+          "mean_reward": 1.0,
+          "trace_sha256": "7ed06357af67c6670bb75eeef1d0fa84aa673c6bf0603a5cd010e41cf865f7c0"
+        },
+        "train": {
+          "decisions": 153,
+          "episodes": 24,
+          "mean_reward": 1.0,
+          "trace_sha256": "c4c4a75836c6b6fce94d89ba1ec85a5edbfa667aa1133ed035eae5358ae54759"
+        }
+      }
+    },
+    "sessions": {
+      "aborted_session_storage_released": true,
+      "distinct_active_databases": 2,
+      "fresh_after_transport_drop": true,
+      "max_active": 2,
+      "next_connection": "CAPACITY_REACHED",
+      "same_id_isolated": true
+    },
+    "sha256": "18e3e1bc6f0eca565b7fc8526c164d0cd416afcb6708730e505a593b0e0163e5",
+    "wheel": "openenv_roamloop_lab_env-0.1.1-py3-none-any.whl"
+  },
+  "matches_hub_in_memory_reference": true,
+  "original": {
+    "controls": {
+      "always_wait": 0,
+      "error_codes": {
+        "after_terminal": "EXECUTION_ERROR",
+        "incomplete_read": "EXECUTION_ERROR",
+        "mid_episode_reset": "EXECUTION_ERROR",
+        "wrong_exercise": "VALIDATION_ERROR"
+      },
+      "invalid_state_unchanged": true,
+      "unread_guess": 0
+    },
+    "http": {
+      "health": 200,
+      "invalid_step": 422,
+      "metadata": 200,
+      "metadata_version": "1.0.0",
+      "reset": 200,
+      "schema": 200,
+      "state": 200,
+      "status": "stateless_http_step_fails",
+      "valid_step": 500
+    },
+    "results": {
+      "evidence": {
+        "eval": {
+          "decisions": 201,
+          "episodes": 24,
+          "mean_reward": 0.63125,
+          "trace_sha256": "dbd005c17a03c1c5e48ad1cc69af558d945e285252cc934b577cd5d1f88c6650"
+        },
+        "train": {
+          "decisions": 201,
+          "episodes": 24,
+          "mean_reward": 0.63125,
+          "trace_sha256": "9e2091d6d7dce66ece2f94e687ffe6b9fd51450fc0636a4a2a955e8a2b14082d"
+        }
+      },
+      "timing": {
+        "eval": {
+          "decisions": 249,
+          "episodes": 24,
+          "mean_reward": 1.0,
+          "trace_sha256": "7ed06357af67c6670bb75eeef1d0fa84aa673c6bf0603a5cd010e41cf865f7c0"
+        },
+        "train": {
+          "decisions": 153,
+          "episodes": 24,
+          "mean_reward": 1.0,
+          "trace_sha256": "c4c4a75836c6b6fce94d89ba1ec85a5edbfa667aa1133ed035eae5358ae54759"
+        }
+      }
+    },
+    "sessions": {
+      "aborted_session_storage_released": true,
+      "distinct_active_databases": 1,
+      "fresh_after_transport_drop": true,
+      "max_active": 1,
+      "next_connection": "CAPACITY_REACHED",
+      "same_id_isolated": null
+    },
+    "sha256": "b88ce83db2fffc34dc77c8c77ad9ff110c4e16c36ae1deba454fa7a2ba06d4e0",
+    "wheel": "openenv_roamloop_lab_env-0.1.0-py3-none-any.whl"
+  },
+  "python": "3.11.15",
+  "versions": {
+    "openenv": "1.2.0",
+    "uvicorn": "0.58.0",
+    "websockets": "17.4"
+  }
+}

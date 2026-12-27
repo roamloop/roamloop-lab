@@ -1,0 +1,170 @@
+{
+  "cross_sdk": {
+    "decisions_per_sdk": 804,
+    "distinct_episodes": 96,
+    "identical_decision_views_actions_and_rewards": true
+  },
+  "generated_match": 55,
+  "installed": {
+    "openenv-lab": {
+      "sha256": "b88ce83db2fffc34dc77c8c77ad9ff110c4e16c36ae1deba454fa7a2ba06d4e0",
+      "tests": {
+        "blocked_ipv6_feature_probes": 1,
+        "controls": [
+          "unfinished_reset",
+          "wrong_exercise",
+          "terminal_step",
+          "negative_seed",
+          "closed_reset",
+          "unread_guess_zero",
+          "wait_only_zero"
+        ],
+        "discovery": {
+          "action_class": "RoamloopLabAction",
+          "default_image": "roamloop-lab-env:latest",
+          "description": "Offline synthetic dispatch timing and parcel evidence tasks with terminal rewards.",
+          "env_class": "RoamloopLabEnv",
+          "env_key": "roamloop_lab",
+          "module": "roamloop_lab_env.client",
+          "name": "roamloop_lab_env",
+          "observation_class": "RoamloopLabObservation",
+          "package": "openenv-roamloop-lab-env",
+          "spec_version": 1,
+          "version": "0.1.0"
+        },
+        "entry_point": "roamloop_lab_env.app:main",
+        "manifest_app": "roamloop_lab_env.app:app",
+        "results": {
+          "evidence": {
+            "eval": {
+              "decisions": 201,
+              "episodes": 24,
+              "mean_reward": 0.63125,
+              "trace_sha256": "dbd005c17a03c1c5e48ad1cc69af558d945e285252cc934b577cd5d1f88c6650"
+            },
+            "train": {
+              "decisions": 201,
+              "episodes": 24,
+              "mean_reward": 0.63125,
+              "trace_sha256": "9e2091d6d7dce66ece2f94e687ffe6b9fd51450fc0636a4a2a955e8a2b14082d"
+            }
+          },
+          "timing": {
+            "eval": {
+              "decisions": 249,
+              "episodes": 24,
+              "mean_reward": 1.0,
+              "trace_sha256": "7ed06357af67c6670bb75eeef1d0fa84aa673c6bf0603a5cd010e41cf865f7c0"
+            },
+            "train": {
+              "decisions": 153,
+              "episodes": 24,
+              "mean_reward": 1.0,
+              "trace_sha256": "c4c4a75836c6b6fce94d89ba1ec85a5edbfa667aa1133ed035eae5358ae54759"
+            }
+          }
+        },
+        "routes": [
+          "/reset",
+          "/step",
+          "/state",
+          "/ws"
+        ]
+      },
+      "wheel": "openenv_roamloop_lab_env-0.1.0-py3-none-any.whl"
+    },
+    "prime-evidence": {
+      "sha256": "3d35142b50acccc18c3acd2187fc4a6576d7fd6c5ff7e308fa19eee2f98bdcb1",
+      "tests": {
+        "blocked_ipv6_feature_probes": 0,
+        "invalid_zero": 2,
+        "loaded_id": "roamloop-evidence",
+        "results": {
+          "eval": {
+            "decisions": 201,
+            "episodes": 24,
+            "mean_reward": 0.63125,
+            "trace_sha256": "dbd005c17a03c1c5e48ad1cc69af558d945e285252cc934b577cd5d1f88c6650"
+          },
+          "train": {
+            "decisions": 201,
+            "episodes": 24,
+            "mean_reward": 0.63125,
+            "trace_sha256": "9e2091d6d7dce66ece2f94e687ffe6b9fd51450fc0636a4a2a955e8a2b14082d"
+          }
+        }
+      },
+      "wheel": "roamloop_evidence-0.1.1-py3-none-any.whl"
+    },
+    "prime-timing": {
+      "sha256": "488dff958585004bf174642ddb135947a42ed7f44a25568f9a9dc8b7b9441c91",
+      "tests": {
+        "blocked_ipv6_feature_probes": 0,
+        "invalid_zero": 2,
+        "loaded_id": "roamloop-training",
+        "results": {
+          "eval": {
+            "decisions": 249,
+            "episodes": 24,
+            "mean_reward": 1.0,
+            "trace_sha256": "7ed06357af67c6670bb75eeef1d0fa84aa673c6bf0603a5cd010e41cf865f7c0"
+          },
+          "train": {
+            "decisions": 153,
+            "episodes": 24,
+            "mean_reward": 1.0,
+            "trace_sha256": "c4c4a75836c6b6fce94d89ba1ec85a5edbfa667aa1133ed035eae5358ae54759"
+          }
+        }
+      },
+      "wheel": "roamloop_training-0.1.1-py3-none-any.whl"
+    }
+  },
+  "python": "3.11.15",
+  "sdk": {
+    "openenv": "1.2.0",
+    "pip": "26.0.1",
+    "pydantic": "2.14.4",
+    "setuptools": "82.0.0",
+    "verifiers": "0.5.2"
+  },
+  "source_check": "local simulation and training sources",
+  "static": {
+    "checks": {
+      "static.dependency_pinning": "skip",
+      "static.image_hygiene": "skip",
+      "static.layout": "skip",
+      "static.manifest": "pass",
+      "static.oci_labels": "skip",
+      "static.reproducible_build": "skip",
+      "static.resource_declaration": "pass",
+      "static.sbom": "skip",
+      "static.task_distribution_pinning": "skip",
+      "static.timeout_ceiling": "pass"
+    },
+    "skips": {
+      "static.dependency_pinning": [
+        "grader not implemented in this build"
+      ],
+      "static.image_hygiene": [
+        "grader not implemented in this build"
+      ],
+      "static.layout": [
+        "grader not implemented in this build"
+      ],
+      "static.oci_labels": [
+        "grader not implemented in this build"
+      ],
+      "static.reproducible_build": [
+        "grader not implemented in this build"
+      ],
+      "static.sbom": [
+        "grader not implemented in this build"
+      ],
+      "static.task_distribution_pinning": [
+        "grader not implemented in this build"
+      ]
+    },
+    "verdict": "warn"
+  }
+}

@@ -1,0 +1,14 @@
+train
+  rules              {'n': 32, 'exact': 32, 'decision': 32, 'excess': 0}
+  first_only         {'n': 32, 'exact': 0, 'decision': 23, 'excess': 16}
+  floor_only         {'n': 32, 'exact': 0, 'decision': 31, 'excess': 2}
+  uncapped           {'n': 32, 'exact': 32, 'decision': 32, 'excess': 0}
+  ignore_pending     {'n': 32, 'exact': 24, 'decision': 24, 'excess': 8}
+  target_as_delta    {'n': 32, 'exact': 18, 'decision': 32, 'excess': 14}
+eval
+  rules              {'n': 32, 'exact': 32, 'decision': 32, 'excess': 0}
+  first_only         {'n': 32, 'exact': 0, 'decision': 27, 'excess': 24}
+  floor_only         {'n': 32, 'exact': 0, 'decision': 29, 'excess': 0}
+  uncapped           {'n': 32, 'exact': 16, 'decision': 32, 'excess': 12}
+  ignore_pending     {'n': 32, 'exact': 24, 'decision': 24, 'excess': 8}
+  target_as_delta    {'n': 32, 'exact': 17, 'decision': 32, 'excess': 15}

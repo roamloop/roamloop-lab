@@ -1,0 +1,78 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -4,7 +4,7 @@
+ 
+ [project]
+ name = "openenv-roamloop-lab-env"
+-version = "0.1.0"
++version = "0.1.1"
+ description = "Synthetic dispatch timing and parcel evidence tasks"
+ requires-python = ">=3.11,<3.15"
+ readme = "README.md"
+--- a/openenv.yaml
++++ b/openenv.yaml
+@@ -1,6 +1,6 @@
+ spec_version: 1
+ name: roamloop_lab_env
+-version: 0.1.0
++version: 0.1.1
+ description: Offline synthetic dispatch timing and parcel evidence tasks with terminal rewards.
+ type: space
+ runtime: fastapi
+--- a/roamloop_lab_env/openenv.yaml
++++ b/roamloop_lab_env/openenv.yaml
+@@ -1,6 +1,6 @@
+ spec_version: 1
+ name: roamloop_lab_env
+-version: 0.1.0
++version: 0.1.1
+ description: Offline synthetic dispatch timing and parcel evidence tasks with terminal rewards.
+ type: space
+ runtime: fastapi
+--- a/roamloop_lab_env/environment.py
++++ b/roamloop_lab_env/environment.py
+@@ -12,6 +12,15 @@
+ 
+ 
+ class RoamloopLabEnvironment(Environment[RoamloopLabAction, RoamloopLabObservation, RoamloopLabState]):
++    # Every connection owns its game, lock and SQLite storage. Catalogs are read-only.
++    SUPPORTS_CONCURRENT_SESSIONS = True
++
++    def get_metadata(self):
++        return super().get_metadata().model_copy(update={
++            "name": "roamloop_lab_env", "version": "0.1.1",
++            "description": "Synthetic dispatch timing and parcel evidence over WebSocket.",
++        })
++
+     def __init__(self):
+         super().__init__()
+         self._lock = RLock()
+--- a/roamloop_lab_env/app.py
++++ b/roamloop_lab_env/app.py
+@@ -7,6 +7,7 @@
+ from .models import LabReset, RoamloopLabAction, RoamloopLabObservation, RoamloopLabState
+ 
+ app = create_app(RoamloopLabEnvironment, RoamloopLabAction, RoamloopLabObservation,
++                 mode="production", max_concurrent_envs=2,
+                  env_name="roamloop_lab_env", state_cls=RoamloopLabState, reset_cls=LabReset)
+ 
+ 
+--- a/README.md
++++ b/README.md
+@@ -16,6 +16,16 @@
+ ---
+ 
+ # RoamLoop Lab
++
++**Experimental transport revision 0.1.1.** Use one persistent OpenEnv WebSocket
++per session for reset, step and state. At most two active sessions per worker.
++The SDK production routing mode omits standalone HTTP training calls. HTTP
++health, metadata and schema remain available. Close a session to free its slot.
++A new connection starts empty. This mode does not support simulation-only
++validation telemetry. No hosted or complete platform validation is claimed.
++
++实验版仅支持持久 WebSocket 会话训练，每个工作进程最多两个连接。连接关闭后释放名额，
++新会话从空状态开始。独立 HTTP 控制方法已关闭，保留健康、元数据和类型发现。
+ 
+ Two small, deterministic [OpenEnv](https://huggingface.co/docs/openenv/guides/auto-discovery) exercises ask an agent to choose when to act and which records to read. They run on a bundled synthetic simulator. No model, customer data, credential or production API is required. This is an environment card for a local packaging candidate.
+ 

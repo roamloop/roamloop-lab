@@ -1,53 +1,38 @@
 # RoamLoop Lab
 
-**English** · [简体中文](#中文概览) · [Hub Release Guide](hub/RELEASE.md) · [WebSocket Transport](transport/README.md)
+[中文](#中文) · [OpenEnv and verifiers](hub/RELEASE.md) · [WebSocket session tests](transport/README.md)
 
-**Stateful verifiable RL & acceptance environments for enterprise AI agents — built for AAIF OpenEnv and Prime Intellect `verifiers`.**
+**Right action on 32 tickets. Wrong amount on 15.** A support ticket says how much the customer should receive in total. A previous refund may have settled. Paying the stated total again can overpay, even when the policy picks exactly the right kind of action.
 
-Most public agent benchmarks can be gamed with static lookup heuristics. `RoamLoop Lab` ships deterministic, non-lookup multi-system environments where agents must actively manage evidence budgets, asynchronous timing, cumulative-vs-delta refund math, and shared-inventory cutoffs.
-
-- **Non-lookup routing proof**: Across 24 held-out rate-limited worlds, exhaustive search over all 1,883 static schedules caps out at **18/24**; adaptive feedback routing solves **24/24**.
-- **Cumulative-vs-delta refund trap**: A policy that picks the right action class on **32/32** tickets still over-refunds **15/32** when prior settled refunds are ignored.
-- **Native AAIF OpenEnv (persistent WebSocket) + Prime Intellect `verifiers` plugins** — zero paid API calls required to run locally.
-
----
-
-## Try it in 10 seconds
+Run the fixed synthetic ticket set from the source root with Python 3.11+. No model, account or network required.
 
 ```sh
-# 1. Run full stdlib verification across all 5 environments
-python3 -IB verify.py
-
-# 2. Run the 32-ticket cumulative-vs-delta refund benchmark
 (cd tickets && python3 -B baseline.py)
+python3 -IB verify.py
 ```
 
-To verify wheel installation, persistent WebSocket OpenEnv sessions, and Prime Intellect `verifiers` end-to-end:
+Inspect the evaluation split. The rule that substitutes a cumulative total for the remaining delta gets **17/32** amounts exactly right. The reference rule gets **32/32**. Both are hand-written baselines. The examples use a constrained Chinese grammar.
 
-```sh
-python3 -IB verify.py --sdk
-```
+## What to compare
 
----
+| Task | Reproducible result | Try changing |
+|---|---|---|
+| [Tickets](tickets/README.md) | 32/32 action classes can conceal 15 overpayments | A settled amount, a pending refund or a later edit |
+| [Routing](routing/README.md) | On 24 constructed worlds, the strongest of 1,883 allowed fixed templates certifies 18. A feedback rule certifies 24 with the same total reads. Fixed reads cost less on the healthy control. | Retry cost or index price |
+| [Waves](waves/README.md) | Cutoff order scored 461. Replanning scored 459. The full-information upper bound was 513. | Shared stock and deadlines |
+| [Evidence](hub/prime-evidence/README.md) | Three parcels, twelve possible records and eight reads. The fixed eight-read baseline passed 7/24. | Which documents a policy asks for |
+| [Timing](hub/prime-timing/README.md) | A simple rule passes this wiring check | Which evidence arrives first |
 
-## Environments Included
+These scores cover different tasks. Do not add them together. A private holdout or an independently contributed case would test transfer.
 
-| Environment | Core Agent Skill Tested | Key Result | Package |
-|---|---|---|---|
-| **Evidence Routing** | 3 parcels, 12 possible records, 8-read budget; identical opening states require different outcomes | Fixed 8-read schedule: 7/24 · Adaptive: **24/24** | [`hub/prime-evidence`](hub/prime-evidence/README.md) |
-| **Async Timing** | Permission-gated dispatch under webhook lag & queue contention | Deterministic rule baseline passes 100% (wiring sanity pack) | [`hub/prime-timing`](hub/prime-timing/README.md) |
-| **Rate-Limited Routing** | Dynamic endpoint selection under 429 limits & hidden failures | Exhaustive static ceiling: **18/24** · Adaptive: **24/24** | [`routing/`](routing/README.md) |
-| **Multi-Turn Refund Tickets** | Bilingual ticket edits mixing cumulative targets and prior settled refunds | Naive delta policy: 17/32 exact · Exact state ledger: **32/32** | [`tickets/`](tickets/README.md) |
-| **Shared Inventory Cutoffs** | Constrained wave scheduling across competing order cutoffs | Cutoff-ordered: 461 vs omniscient upper bound: 513 | [`waves/`](waves/README.md) |
+## Integrity and SDK checks
 
----
+The verifier copies only manifest entries to an isolated directory. In a Git checkout it tolerates Git metadata, unlisted root `.github/` metadata and unlisted Python bytecode cache directories. Modified tracked inputs still fail. In a clean archive it expects exactly the recorded files. Use `python3 -IB verify.py --strict` for a freshly unpacked archive. Do not build a virtual environment inside it.
 
-## 中文概览
+After installing the optional dependencies described in the [Hub guide](hub/RELEASE.md) and the [transport notes](transport/README.md), run `python3 -IB verify.py --sdk` for local wheel, WebSocket and verifiers checks. The SDK exercises apply to the two introductory environments. The other tasks are local experiments.
 
-`RoamLoop Lab` 是一套面向 **AAIF OpenEnv（持久 WebSocket）** 与 **Prime Intellect `verifiers`** 的有状态可验证企业级 RL 评测与后训练环境套件：
+## 中文
 
-- **不可查表路由证明**：在 24 个限流留出世界中，穷举全部 1,883 种静态策略上限仅 **18/24**，按反馈自适应路由达成 **24/24**；
-- **多轮改口补差陷阱**：32 道双语改单工单中，忽略已结退款的策略虽然动作分类全对，逐分金额仅对 **17/32**；
-- **零外部密钥秒跑**：`python3 -IB verify.py` 即可在 Python 3.11+ 本地完整复验。
+客服确认要退的是累计金额。如果已有退款到账，照抄总额会重复支付。上面两条命令在合成工单上比较手写策略，并在临时副本核验五项任务。32 张评估工单中，直接照抄的策略连动作类型也都选对，金额却只对了 17 张。路由题的上限仅适用于文档里限定的模板集合，不能推断真实服务的故障率。
 
-开源协议：[Apache-2.0](LICENSE)。
+[Contribute a test](CONTRIBUTING.md) · [Apache-2.0](LICENSE)

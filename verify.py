@@ -24,7 +24,15 @@ def verify_home():
         if sha256(f.read_bytes()).hexdigest() != line[:64]:
             raise ValueError("changed entry " + k)
         names.add(k)
-    actual = {x.relative_to(ROOT).as_posix() for x in ROOT.rglob("*") if x.is_file()}
+    actual = {
+        x.relative_to(ROOT).as_posix()
+        for x in ROOT.rglob("*")
+        if x.is_file()
+        and not any(
+            part in {".git", ".github", "__pycache__"} or part == ".DS_Store"
+            for part in x.relative_to(ROOT).parts
+        )
+    }
     if names | {"SHA256SUMS"} != actual:
         raise ValueError("extract the original archive into a clean directory")
     return names
